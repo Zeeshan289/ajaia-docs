@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajaia Docs</title>
+  <link rel="stylesheet" href="/vendor/quill/quill.snow.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="logo">A</span> Ajaia Docs</a>
+    <div id="userbox" class="userbox hidden">
+      <span id="userName"></span>
+      <button id="logoutBtn" class="btn ghost small">Switch user</button>
+    </div>
+  </header>
+
+  <!-- Login -->
+  <main id="loginView" class="view hidden">
+    <div class="card login-card">
+      <h1>Sign in</h1>
+      <p class="muted">Demo app with mocked sign-in. Pick a demo user. To test sharing, share a doc and then switch user.</p>
+      <div id="userList" class="user-list"></div>
+    </div>
+  </main>
+
+  <!-- Document list -->
+  <main id="listView" class="view hidden">
+    <div class="list-actions">
+      <button id="newDocBtn" class="btn primary">+ New document</button>
+      <label class="btn">
+        Upload file
+        <input id="importInput" type="file" accept=".txt,.md,.docx" hidden>
+      </label>
+      <span class="muted small">Supported: .txt, .md, .docx (max 2 MB). The file becomes a new editable document.</span>
+    </div>
+    <section>
+      <h2>My documents</h2>
+      <div id="ownedList" class="doc-grid"></div>
+    </section>
+    <section>
+      <h2>Shared with me</h2>
+      <div id="sharedList" class="doc-grid"></div>
+    </section>
+  </main>
+
+  <!-- Editor -->
+  <main id="editorView" class="view hidden">
+    <div class="editor-head">
+      <a href="#/" class="btn ghost small">&larr; All documents</a>
+      <input id="titleInput" class="title-input" maxlength="120" aria-label="Document title">
+      <span id="roleBadge" class="badge"></span>
+      <span id="saveStatus" class="muted small"></span>
+      <div class="spacer"></div>
+      <button id="exportBtn" class="btn small">Export .md</button>
+      <button id="shareBtn" class="btn primary small hidden">Share</button>
+      <button id="deleteBtn" class="btn danger small hidden">Delete</button>
+    </div>
+    <p id="docMeta" class="muted small doc-meta"></p>
+    <div class="paper">
+      <div id="editor"></div>
+    </div>
+  </main>
+
+  <!-- Share dialog -->
+  <dialog id="shareDialog">
+    <form method="dialog" class="share-form" id="shareForm">
+      <h3>Share document</h3>
+      <div class="row">
+        <select id="shareEmail" required></select>
+        <select id="shareRole">
+          <option value="editor">Can edit</option>
+          <option value="viewer">Can view</option>
+        </select>
+        <button type="button" id="shareAddBtn" class="btn primary small">Add</button>
+      </div>
+      <p id="shareError" class="error small"></p>
+      <h4>People with access</h4>
+      <ul id="shareList" class="share-list"></ul>
+      <div class="row end"><button class="btn small" value="close">Done</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/vendor/quill/quill.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
