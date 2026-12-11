@@ -2,7 +2,7 @@
 
 A lightweight collaborative document editor inspired by Google Docs, built for the Ajaia Full Stack Product Engineer assessment.
 
-**Live app:** `<LIVE_URL>`
+**Live app:** https://ajaia-docs-cxgp.onrender.com (free tier: first load after idle can take ~50 s)
 **Walkthrough video:** see `VIDEO_URL.txt`
 
 ## What it does

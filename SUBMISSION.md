@@ -1,9 +1,9 @@
 # Submission – Zeeshan Haider
 
 ## Links
-- **Live app:** `<LIVE_URL>`
+- **Live app:** https://ajaia-docs-cxgp.onrender.com
 - **Walkthrough video:** `<VIDEO_URL>` (also in `VIDEO_URL.txt`)
-- **Source code:** this folder (also on GitHub: `<GITHUB_URL>`)
+- **Source code:** this folder (also on GitHub: https://github.com/Zeeshan289/ajaia-docs)
 
 ## Test accounts
 No passwords. Pick a user on the sign-in screen:
